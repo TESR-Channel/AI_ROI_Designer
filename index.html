@@ -565,7 +565,7 @@ SCHEMA = "tesr.roi.v1"
 # same number into every config it exports, and load_config() below says so
 # out loud when the two do not match - guessing whether your files are in
 # step is not a thing anybody should have to do.
-STUDIO_VERSION = "1.12.0"
+STUDIO_VERSION = "1.12.1"
 
 # The line and zone engine lives in its own module so it can be tested on its
 # own; the runner works with or without it present.
@@ -5502,7 +5502,7 @@ if __name__ == "__main__":
 // The one place the version is written down. It goes on the header, into
 // every exported config, and the runner prints its own copy at startup, so
 // a mismatch announces itself instead of being guessed at.
-const STUDIO_VERSION = "1.12.0";
+const STUDIO_VERSION = "1.12.1";
 
 const I18N = {
 th: {
@@ -9529,7 +9529,7 @@ async function partsCheckJS(roi, crop){
   }
   // live camera: steady answers, like smooth_parts() in the runner; a still picture stands alone
   const smooth = live.on ? Math.max(1, Math.round(hasNum(p.smooth) ? +p.smooth : 5)) : 1;
-  const objs2 = smoothPartsJS(roi.id, out, want, p.rule, smooth, Math.max(0, Math.round(hasNum(p.hold) ? +p.hold : 5)));
+  const objs2 = smoothPartsJS(roi.id, out, want, p.rule, smooth, Math.max(0, Math.round(hasNum(p.hold) ? +p.hold : 5))).slice();   // a copy: with smoothing off it is `out` itself, and the next line empties `out`
   out.length = 0; objs2.forEach(o => out.push(o));
   const nOk = out.filter(o => o.ok).length;
   let value;
