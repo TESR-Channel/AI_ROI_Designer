@@ -90,7 +90,7 @@ whenReady(() => {
 
   console.log("\n--- every task is complete ---");
   const tasks = Object.keys(TASKS);
-  check("task list", tasks.length, 13);
+  check("task list", tasks.length, 14);
   check("plate task registered", tasks.includes("plate_ocr"), true);
   check("gauge task registered", tasks.includes("gauge_needle"), true);
   check("every task has a label in both languages",
